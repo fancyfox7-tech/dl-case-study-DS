@@ -321,10 +321,54 @@ Also named in older docs / not assumed for this page: `Input`, `Checkbox`, `Radi
 | **Existing components** | Optional `Button` ghost/outline to Storybook or PRs if Des wants |
 | **Missing components** | Stats strip — **not in library**; prefer short prose or one light figure |
 | **Visuals** | Storybook / Pages screenshots if chosen |
-| **Facts for Des to draw on** | Supporting evidence; PR #1 / #2 open awaiting Des merge |
+| **Facts for Des to draw on** | Supporting evidence; library PRs awaiting Des merge; **one-prompt landing experiment** below |
 | **Layout** | Compact; spacing 48/64 |
 
-`TODO (Des):` How light · one or two proof points · which screenshots
+`TODO (Des):` How light · one or two proof points · which screenshots · whether to surface the one-prompt result in-body
+
+#### One-prompt test result (recorded)
+
+| Field | Value |
+|---|---|
+| **Status** | Ran — landing page composed in `fancyfox7-tech/dl-case-study-DS` |
+| **Branch** | `experiment/one-prompt` |
+| **PR** | [#2](https://github.com/fancyfox7-tech/dl-case-study-DS/pull/2) (open; do not merge for this note) |
+| **Install** | `npm install github:fancyfox7-tech/dl-design-system` |
+
+**Prompt used**
+
+> Build a simple landing page in this repo (fancyfox7-tech/dl-case-study-DS) using the DL_ design system.
+>
+> Install: `npm install github:fancyfox7-tech/dl-design-system`
+>
+> Requirements:
+> - Top navigation
+> - Big heading
+> - Short text paragraph
+> - A few large case study cards
+> - Footer
+> - Example text throughout
+> - Looks good on mobile, tablet, and desktop
+>
+> Git / PR: work on branch `experiment/one-prompt`; open a pull request when done; do not merge.
+
+**What the agent used from the design system**
+
+- Package stylesheet: `dl-design-system/styles.css`
+- Components: `Nav`, `Section`, `CaseStudyCard`, `Button`, `Tag`, `Footer`
+- Type / layout utilities from shipped CSS: `text-hero-fira`, `text-hero-bold`, `text-body-lg`, `text-body`, `text-h2`, `text-section-label`, `text-accent`, `text-text`, `col-span-full`
+- Agent-readable package docs before compose: `AGENTS.md`, `CLAUDE.md`, `src/metadata/*.json`
+
+**Gaps / workarounds found**
+
+- No `Hero` component — composed with type utilities + local `.hero-*` CSS using token vars
+- No `WorkGrid` — local `.card-grid` (1 col mobile / 2 col tablet+)
+- Shipped CSS lacks many consumer layout utilities (`gap-y`, responsive `col-span-*`, etc.) — page CSS used `var(--space-*)` / `var(--layout-*)`
+- `text-hero-*` utilities omit `font-family` — set via CSS vars on hero intro / punchline
+- Footer side padding stays 32px (P-10 / P-11 pending) — left edge misaligned vs page margin; not overridden
+- No cover images in the package — demo SVG data URLs on the page
+
+Source notes: project store `internal/one-prompt-landing-notes.md`.
 
 ---
 
